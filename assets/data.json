@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T09:28:49+00:00",
+  "generated_at": "2026-11-29T11:07:16+00:00",
   "source": "Yahoo Finance（Stooq 兜底）",
   "instruments": {
     "SPY": {
@@ -132,7 +132,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "RSP": {
       "group": "广度",
@@ -264,7 +266,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "SOXX": {
       "group": "结构",
@@ -396,7 +400,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "IGV": {
       "group": "结构",
@@ -528,7 +534,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "XLY": {
       "group": "消费",
@@ -660,7 +668,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "XLP": {
       "group": "消费",
@@ -792,7 +802,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "DXY": {
       "group": "跨资产",
@@ -924,7 +936,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "收盘对收盘",
+      "note": null
     },
     "XAU": {
       "group": "跨资产",
@@ -1056,7 +1070,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "连续合约收盘口径，非交易所结算价；历史序列可能含换月调整",
+      "note": null
     },
     "XAG": {
       "group": "跨资产",
@@ -1188,7 +1204,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "连续合约收盘口径，非交易所结算价；历史序列可能含换月调整",
+      "note": null
     },
     "HG": {
       "group": "跨资产",
@@ -1320,7 +1338,9 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "连续合约收盘口径，非交易所结算价；历史序列可能含换月调整",
+      "note": null
     },
     "WTI": {
       "group": "跨资产",
@@ -1452,14 +1472,16 @@
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "连续合约收盘口径，非交易所结算价；历史序列可能含换月调整",
+      "note": null
     },
     "BTC": {
       "group": "跨资产",
       "name": "比特币",
       "kind": "crypto",
-      "price": 58692.4688,
-      "change_pct": -1.06,
+      "price": 58643.7305,
+      "change_pct": -1.14,
       "prev_close": 59321.4219,
       "series": [
         [
@@ -1580,11 +1602,13 @@
         ],
         [
           "2026-11-29",
-          58692.4688
+          58643.7305
         ]
       ],
       "source": "Yahoo Finance",
-      "error": null
+      "error": null,
+      "basis": "现货美元报价，未经独立行情源核验",
+      "note": null
     }
   },
   "pairs": [
@@ -1992,8 +2016,8 @@
     "breadth": "等权跑输市值加权，巨头拉指数、广度偏弱",
     "structure": "硬件与软件同步走强，AI 产业链全面进攻",
     "risk": "可选消费跑赢必需消费，风险偏好上升",
-    "cross_asset": "美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.06%，跟随宏观流动性与风险偏好",
+    "cross_asset": "美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.14%，跟随宏观流动性与风险偏好",
     "caution": "股市风险偏好修复与美元、黄金走强同时出现，内部信号有分歧，留意拐点前置信号。",
-    "summary": "广度：等权跑输市值加权，巨头拉指数、广度偏弱；结构：硬件与软件同步走强，AI 产业链全面进攻；消费风险偏好：可选消费跑赢必需消费，风险偏好上升。跨资产：美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.06%，跟随宏观流动性与风险偏好。股市风险偏好修复与美元、黄金走强同时出现，内部信号有分歧，留意拐点前置信号"
+    "summary": "广度：等权跑输市值加权，巨头拉指数、广度偏弱；结构：硬件与软件同步走强，AI 产业链全面进攻；消费风险偏好：可选消费跑赢必需消费，风险偏好上升。跨资产：美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.14%，跟随宏观流动性与风险偏好。股市风险偏好修复与美元、黄金走强同时出现，内部信号有分歧，留意拐点前置信号"
   }
 }
