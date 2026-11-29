@@ -17,6 +17,7 @@ import csv
 import io
 import json
 import math
+import os
 import random
 import ssl
 import sys
@@ -307,6 +308,9 @@ def main():
         "signals": signals,
     }
 
+    out_dir = os.path.dirname(args.out)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(f"[done] wrote {args.out}")
