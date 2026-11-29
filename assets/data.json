@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T09:18:06+00:00",
+  "generated_at": "2026-11-29T09:28:15+00:00",
   "source": "Yahoo Finance（Stooq 兜底）",
   "instruments": {
     "SPY": {
@@ -7,8 +7,8 @@
       "name": "标普500 市值加权",
       "kind": "etf",
       "price": 728.32,
-      "change_pct": -5.58,
-      "prev_close": 771.35,
+      "change_pct": 1.62,
+      "prev_close": 716.7,
       "series": [
         [
           "2026-10-16",
@@ -139,8 +139,8 @@
       "name": "标普500 等权重",
       "kind": "etf",
       "price": 218.38,
-      "change_pct": 3.44,
-      "prev_close": 211.11,
+      "change_pct": 1.22,
+      "prev_close": 215.74,
       "series": [
         [
           "2026-10-16",
@@ -271,8 +271,8 @@
       "name": "半导体 ETF",
       "kind": "etf",
       "price": 134.07,
-      "change_pct": -29.77,
-      "prev_close": 190.893,
+      "change_pct": 4.76,
+      "prev_close": 127.98,
       "series": [
         [
           "2026-10-16",
@@ -403,8 +403,8 @@
       "name": "科技软件 ETF",
       "kind": "etf",
       "price": 97.53,
-      "change_pct": -8.0,
-      "prev_close": 106.01,
+      "change_pct": 2.64,
+      "prev_close": 95.02,
       "series": [
         [
           "2026-10-16",
@@ -535,8 +535,8 @@
       "name": "可选消费 ETF",
       "kind": "etf",
       "price": 119.97,
-      "change_pct": 8.51,
-      "prev_close": 110.56,
+      "change_pct": 2.11,
+      "prev_close": 117.49,
       "series": [
         [
           "2026-10-16",
@@ -667,8 +667,8 @@
       "name": "必需消费 ETF",
       "kind": "etf",
       "price": 92.68,
-      "change_pct": 12.94,
-      "prev_close": 82.06,
+      "change_pct": 0.41,
+      "prev_close": 92.3,
       "series": [
         [
           "2026-10-16",
@@ -799,8 +799,8 @@
       "name": "美元指数",
       "kind": "index",
       "price": 104.01,
-      "change_pct": 2.6,
-      "prev_close": 101.37,
+      "change_pct": 0.33,
+      "prev_close": 103.67,
       "series": [
         [
           "2026-10-16",
@@ -931,8 +931,8 @@
       "name": "黄金期货",
       "kind": "future",
       "price": 3668.5,
-      "change_pct": -12.23,
-      "prev_close": 4179.7,
+      "change_pct": 3.75,
+      "prev_close": 3535.8,
       "series": [
         [
           "2026-10-16",
@@ -1063,8 +1063,8 @@
       "name": "白银期货",
       "kind": "future",
       "price": 43.702,
-      "change_pct": -27.97,
-      "prev_close": 60.668,
+      "change_pct": 9.11,
+      "prev_close": 40.052,
       "series": [
         [
           "2026-10-16",
@@ -1195,8 +1195,8 @@
       "name": "铜期货",
       "kind": "future",
       "price": 5.6005,
-      "change_pct": -14.41,
-      "prev_close": 6.5435,
+      "change_pct": 5.03,
+      "prev_close": 5.3325,
       "series": [
         [
           "2026-10-16",
@@ -1327,8 +1327,8 @@
       "name": "WTI 原油",
       "kind": "future",
       "price": 83.08,
-      "change_pct": -7.05,
-      "prev_close": 89.38,
+      "change_pct": -0.72,
+      "prev_close": 83.68,
       "series": [
         [
           "2026-10-16",
@@ -1458,9 +1458,9 @@
       "group": "跨资产",
       "name": "比特币",
       "kind": "crypto",
-      "price": 58802.0586,
-      "change_pct": -29.68,
-      "prev_close": 83622.43,
+      "price": 58686.9414,
+      "change_pct": -1.07,
+      "prev_close": 59321.4219,
       "series": [
         [
           "2026-10-31",
@@ -1580,7 +1580,7 @@
         ],
         [
           "2026-11-29",
-          58802.0586
+          58686.9414
         ]
       ],
       "source": "Yahoo Finance",
@@ -1593,9 +1593,9 @@
       "label": "广度：等权 / 市值加权",
       "a": "RSP",
       "b": "SPY",
-      "a_chg": 3.44,
-      "b_chg": -5.58,
-      "diff": 9.02,
+      "a_chg": 1.22,
+      "b_chg": 1.62,
+      "diff": -0.4,
       "ratio_series": [
         [
           "2026-10-16",
@@ -1719,16 +1719,16 @@
         ]
       ],
       "note": "RSP 跑赢 SPY = 行情扩散、中小盘跟进；RSP 跑输 = 巨头拉指数、广度偏弱",
-      "signal": "等权跑赢市值加权，行情扩散、中小盘跟进"
+      "signal": "等权跑输市值加权，巨头拉指数、广度偏弱"
     },
     {
       "key": "SOXX_IGV",
       "label": "结构：硬件 / 软件",
       "a": "SOXX",
       "b": "IGV",
-      "a_chg": -29.77,
-      "b_chg": -8.0,
-      "diff": -21.77,
+      "a_chg": 4.76,
+      "b_chg": 2.64,
+      "diff": 2.12,
       "ratio_series": [
         [
           "2026-10-16",
@@ -1852,16 +1852,16 @@
         ]
       ],
       "note": "SOXX 代表 AI 算力硬件周期，IGV 代表软件与企业 IT 预算；同步走强 = 产业链全面进攻",
-      "signal": "软件强于硬件，应用端占优"
+      "signal": "硬件与软件同步走强，AI 产业链全面进攻"
     },
     {
       "key": "XLY_XLP",
       "label": "风险偏好：可选 / 必需消费",
       "a": "XLY",
       "b": "XLP",
-      "a_chg": 8.51,
-      "b_chg": 12.94,
-      "diff": -4.43,
+      "a_chg": 2.11,
+      "b_chg": 0.41,
+      "diff": 1.7,
       "ratio_series": [
         [
           "2026-10-16",
@@ -1985,15 +1985,15 @@
         ]
       ],
       "note": "XLY 跑赢 XLP = 风险偏好上升、经济预期乐观；XLP 跑赢 = 资金避险、定价衰退",
-      "signal": "必需消费跑赢，资金转向防御、定价衰退"
+      "signal": "可选消费跑赢必需消费，风险偏好上升"
     }
   ],
   "signals": {
-    "breadth": "等权跑赢市值加权，行情扩散、中小盘跟进",
-    "structure": "软件强于硬件，应用端占优",
-    "risk": "必需消费跑赢，资金转向防御、定价衰退",
-    "cross_asset": "油价明显走弱，需区分供给释放还是需求预期下修；BTC 当日 -29.68%，跟随宏观流动性与风险偏好",
-    "caution": "",
-    "summary": "广度：等权跑赢市值加权，行情扩散、中小盘跟进；结构：软件强于硬件，应用端占优；消费风险偏好：必需消费跑赢，资金转向防御、定价衰退。跨资产：油价明显走弱，需区分供给释放还是需求预期下修；BTC 当日 -29.68%，跟随宏观流动性与风险偏好"
+    "breadth": "等权跑输市值加权，巨头拉指数、广度偏弱",
+    "structure": "硬件与软件同步走强，AI 产业链全面进攻",
+    "risk": "可选消费跑赢必需消费，风险偏好上升",
+    "cross_asset": "美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.07%，跟随宏观流动性与风险偏好",
+    "caution": "股市风险偏好修复与美元、黄金走强同时出现，内部信号有分歧，留意拐点前置信号。",
+    "summary": "广度：等权跑输市值加权，巨头拉指数、广度偏弱；结构：硬件与软件同步走强，AI 产业链全面进攻；消费风险偏好：可选消费跑赢必需消费，风险偏好上升。跨资产：美元与金银铜同涨，属避险与流动性定价并存的组合；BTC 当日 -1.07%，跟随宏观流动性与风险偏好。股市风险偏好修复与美元、黄金走强同时出现，内部信号有分歧，留意拐点前置信号"
   }
 }
