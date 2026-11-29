@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨资产广度 · 结构 · 风险偏好日报</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<script src="https://fastly.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+// ECharts 备用镜像
+if (typeof echarts === 'undefined') {
+  document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.1/echarts.min.js"><\/script>');
+}
+</script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-soft: #131922;
+    --card: #1a212c;
+    --card-border: #2a3340;
+    --gold: #d4af37;
+    --gold-soft: #e8c766;
+    --text: #d6dde6;
+    --text-dim: #8b949e;
+    --up: #2ebd85;
+    --down: #e5534b;
+    --warn: #e8a33d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans SC', -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    padding: 24px 28px 48px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+
+  /* ===== 顶栏 ===== */
+  header.top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    border-bottom: 1px solid var(--card-border); padding-bottom: 16px;
+  }
+  .title h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--gold-soft); }
+  .title p { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
+  .meta { text-align: right; font-size: 12px; color: var(--text-dim); line-height: 1.8; }
+  .meta .src { color: var(--gold); }
+  .legend { display: flex; gap: 16px; margin-top: 6px; justify-content: flex-end; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.up { background: var(--up); } .dot.down { background: var(--down); }
+
+  /* ===== 总览条 ===== */
+  .summary {
+    background: linear-gradient(135deg, #1c232e, #161c25);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 18px;
+  }
+  .summary .label { font-size: 12px; color: var(--gold); letter-spacing: 2px; margin-bottom: 8px; }
+  .summary p { font-size: 14px; line-height: 1.9; color: var(--text); }
+  .caution {
+    margin-top: 10px; padding: 10px 14px; border-radius: 8px;
+    background: rgba(232, 163, 61, 0.1); border: 1px solid rgba(232, 163, 61, 0.35);
+    color: var(--warn); font-size: 13px; line-height: 1.7;
+  }
+
+  /* ===== KPI 卡片 ===== */
+  .section-title { font-size: 15px; font-weight: 700; color: var(--gold-soft); margin: 26px 0 14px; letter-spacing: 1px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 10px;
+    padding: 14px 15px; position: relative; overflow: hidden;
+  }
+  .kpi .grp { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+  .kpi .name { font-size: 13px; color: var(--text); margin: 4px 0 10px; }
+  .kpi .price { font-size: 22px; font-weight: 700; color: #f0f3f7; font-variant-numeric: tabular-nums; }
+  .kpi .chg { font-size: 13px; font-weight: 500; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .chg.up { color: var(--up); } .chg.down { color: var(--down); }
+  .kpi .spark { margin-top: 10px; width: 100%; height: 38px; }
+  .kpi .code { position: absolute; top: 14px; right: 15px; font-size: 12px; color: var(--text-dim); }
+  .kpi .err { font-size: 11px; color: var(--down); margin-top: 6px; }
+
+  /* ===== 对比图 ===== */
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .pair-card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 16px;
+  }
+  .pair-card h3 { font-size: 14px; color: var(--gold-soft); margin-bottom: 4px; }
+  .pair-card .note { font-size: 11px; color: var(--text-dim); line-height: 1.6; margin: 6px 0 10px; }
+  .pair-chart { width: 100%; height: 220px; }
+  .pair-signal {
+    margin-top: 10px; font-size: 12.5px; line-height: 1.7; padding: 10px 12px;
+    border-radius: 8px; background: var(--bg-soft); color: var(--text);
+  }
+  .pair-signal b { color: var(--gold); }
+
+  /* ===== 跨资产网格 ===== */
+  .cross-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .cross-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 14px 16px; }
+  .cross-card .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .cross-card .head .n { font-size: 13px; color: var(--text); }
+  .cross-card .head .v { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cross-chart { width: 100%; height: 90px; }
+
+  footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--card-border); font-size: 11.5px; color: var(--text-dim); line-height: 1.9; }
+  footer b { color: var(--gold-soft); }
+  .empty { color: var(--text-dim); font-size: 13px; padding: 30px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="title">
+      <h1>跨资产广度 · 结构 · 风险偏好日报</h1>
+      <p>美股广度（RSP/SPY）· 产业链结构（SOXX/IGV）· 消费风险偏好（XLY/XLP）· 美元 / 金银铜油 / 比特币联动校验</p>
+    </div>
+    <div class="meta">
+      <div>数据时间：<span id="meta-time">--</span></div>
+      <div>数据源：<span class="src" id="meta-source">--</span></div>
+      <div class="legend">
+        <span><i class="dot up"></i>上涨</span>
+        <span><i class="dot down"></i>下跌</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="label">当日判读 · SUMMARY</div>
+    <p id="summary-text">加载中…</p>
+    <div class="caution" id="caution-box" style="display:none"></div>
+  </section>
+
+  <div class="section-title">一、标的快照</div>
+  <div class="kpi-grid" id="kpi-grid"></div>
+
+  <div class="section-title">二、成对强弱对比（近 30 交易日，首日归一 = 100）</div>
+  <div class="pair-grid" id="pair-grid"></div>
+
+  <div class="section-title">三、跨资产走势</div>
+  <div class="cross-grid" id="cross-grid"></div>
+
+  <footer>
+    <p><b>指标口径：</b>SPY 标普500 市值加权 / RSP 等权重；SOXX 半导体硬件 / IGV 科技软件；XLY 可选消费 / XLP 必需消费；DXY 美元指数；GC=F 黄金、SI=F 白银、HG=F 铜、CL=F WTI 原油；BTC-USD 比特币。</p>
+    <p><b>信号规则：</b>RSP 跑赢 SPY 视为行情扩散，跑输视为巨头主导；SOXX/IGV 同涨视为 AI 链全面进攻；XLY 跑赢 XLP 视为风险偏好上升，反之为防御；美元与金银铜同涨、油价背离、BTC 尾盘走弱并列为本表的矛盾校验项。信号为价格行为的机械归纳，不构成投资建议。</p>
+    <p><b>更新机制：</b>由 GitHub Actions 每日定时抓取公开行情接口刷新 <code>assets/data.json</code>；单标的缺失不影响其余标的展示。</p>
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const CHARTS = [];
+
+function fmtPrice(v, kind) {
+  if (v === null || v === undefined || isNaN(v)) return '--';
+  if (kind === 'crypto') return Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  if (Math.abs(v) >= 1000) return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  return Number(v).toFixed(2);
+}
+function fmtPct(v) {
+  if (v === null || v === undefined || isNaN(v)) return '--';
+  return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+}
+function pctClass(v) { return v === null || v === undefined || isNaN(v) ? '' : (v > 0 ? 'up' : v < 0 ? 'down' : ''); }
+
+// ---- 迷你折线（SVG）----
+function sparkSVG(series, color) {
+  if (!series || series.length < 2) return '<svg class="spark"></svg>';
+  const w = 160, h = 38, pad = 3;
+  const vals = series.map(d => d[1]);
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const span = max - min || 1;
+  const pts = series.map((d, i) => {
+    const x = pad + (w - pad * 2) * i / (series.length - 1);
+    const y = h - pad - (h - pad * 2) * (d[1] - min) / span;
+    return [x, y];
+  });
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2.4" fill="${color}"/>
+  </svg>`;
+}
+
+function makeChart(domId, option) {
+  const dom = $(domId);
+  if (!dom || typeof echarts === 'undefined') return;
+  const c = echarts.init(dom);
+  c.setOption(option);
+  CHARTS.push(c);
+}
+
+function normalize(series) {
+  if (!series || !series.length) return [];
+  const base = series[0][1];
+  return series.map(d => [d[0], +(d[1] / base * 100).toFixed(2)]);
+}
+
+// ---- 渲染 ----
+function render(data) {
+  $('meta-time').textContent = data.generated_at || '--';
+  $('meta-source').textContent = data.source || '--';
+
+  const sig = data.signals || {};
+  $('summary-text').textContent = sig.summary || '暂无判读';
+  if (sig.caution) { $('caution-box').style.display = 'block'; $('caution-box').textContent = '⚠ ' + sig.caution; }
+
+  const inst = data.instruments || {};
+
+  // KPI 卡片
+  const grid = $('kpi-grid');
+  grid.innerHTML = '';
+  const order = ['SPY','RSP','SOXX','IGV','XLY','XLP','DXY','XAU','XAG','HG','WTI','BTC'];
+  order.forEach(key => {
+    const it = inst[key];
+    if (!it) return;
+    const cls = pctClass(it.change_pct);
+    const color = it.change_pct === null ? '#8b949e' : (it.change_pct >= 0 ? 'var(--up)' : 'var(--down)');
+    const card = document.createElement('div');
+    card.className = 'kpi';
+    card.innerHTML = `
+      <div class="grp">${it.group}</div>
+      <div class="code">${key}</div>
+      <div class="name">${it.name}</div>
+      <div class="price">${fmtPrice(it.price, it.kind)}</div>
+      <div class="chg ${cls}">${fmtPct(it.change_pct)}</div>
+      ${sparkSVG(it.series, color)}
+      ${it.error ? `<div class="err">行情获取失败：${it.error}</div>` : ''}`;
+    grid.appendChild(card);
+  });
+
+  // 成对对比图
+  const pg = $('pair-grid');
+  pg.innerHTML = '';
+  (data.pairs || []).forEach((p, idx) => {
+    const a = inst[p.a], b = inst[p.b];
+    const card = document.createElement('div');
+    card.className = 'pair-card';
+    card.innerHTML = `
+      <h3>${p.label}</h3>
+      <div class="note">${p.note}</div>
+      <div class="pair-chart" id="pair-${idx}"></div>
+      <div class="pair-signal">
+        <b>当日：</b>${p.a} ${fmtPct(p.a_chg)} ／ ${p.b} ${fmtPct(p.b_chg)}
+        ${p.diff !== null && p.diff !== undefined ? `（差值 ${p.diff > 0 ? '+' : ''}${p.diff}%）` : ''}
+        <br><b>判读：</b>${p.signal}
+      </div>`;
+    pg.appendChild(card);
+
+    const dates = (a && a.series ? a.series.map(d => d[0]) : []);
+    makeChart(`pair-${idx}`, {
+      backgroundColor: 'transparent',
+      grid: { left: 44, right: 14, top: 26, bottom: 24 },
+      tooltip: { trigger: 'axis', backgroundColor: '#1a212c', borderColor: '#2a3340', textStyle: { color: '#d6dde6', fontSize: 12 } },
+      legend: { textStyle: { color: '#8b949e', fontSize: 11 }, top: 0, right: 0 },
+      xAxis: { type: 'category', data: dates, axisLine: { lineStyle: { color: '#2a3340' } }, axisLabel: { color: '#8b949e', fontSize: 10 } },
+      yAxis: { type: 'value', scale: true, axisLabel: { color: '#8b949e', fontSize: 10 }, splitLine: { lineStyle: { color: '#222b36' } } },
+      series: [
+        { name: p.a, type: 'line', data: normalize(a ? a.series : []), smooth: true, symbol: 'none', lineStyle: { color: '#d4af37', width: 2 }, itemStyle: { color: '#d4af37' } },
+        { name: p.b, type: 'line', data: normalize(b ? b.series : []), smooth: true, symbol: 'none', lineStyle: { color: '#7aa2f7', width: 1.6, type: 'dashed' }, itemStyle: { color: '#7aa2f7' } }
+      ]
+    });
+  });
+
+  // 跨资产迷你图
+  const cg = $('cross-grid');
+  cg.innerHTML = '';
+  ['DXY','XAU','XAG','HG','WTI','BTC'].forEach((key, idx) => {
+    const it = inst[key];
+    if (!it) return;
+    const cls = pctClass(it.change_pct);
+    const card = document.createElement('div');
+    card.className = 'cross-card';
+    card.innerHTML = `
+      <div class="head">
+        <span class="n">${it.name} <span style="color:#8b949e;font-size:11px">${key}</span></span>
+        <span class="v ${cls}">${fmtPrice(it.price, it.kind)} <span style="font-size:11px">${fmtPct(it.change_pct)}</span></span>
+      </div>
+      <div class="cross-chart" id="cross-${idx}"></div>`;
+    cg.appendChild(card);
+    makeChart(`cross-${idx}`, {
+      backgroundColor: 'transparent',
+      grid: { left: 8, right: 8, top: 8, bottom: 8 },
+      tooltip: { trigger: 'axis', backgroundColor: '#1a212c', borderColor: '#2a3340', textStyle: { color: '#d6dde6', fontSize: 11 } },
+      xAxis: { type: 'category', show: false, data: (it.series || []).map(d => d[0]) },
+      yAxis: { type: 'value', scale: true, show: false },
+      series: [{
+        type: 'line', data: (it.series || []).map(d => d[1]), smooth: true, symbol: 'none',
+        lineStyle: { color: it.change_pct >= 0 ? '#2ebd85' : '#e5534b', width: 1.6 },
+        areaStyle: { color: it.change_pct >= 0 ? 'rgba(46,189,133,0.12)' : 'rgba(229,83,75,0.12)' }
+      }]
+    });
+  });
+}
+
+function load() {
+  fetch('./assets/data.json?t=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(err => {
+      $('summary-text').innerHTML = '<span class="empty">数据加载失败：' + err.message +
+        '<br>在线 Pages 环境会自动读取每日刷新的 data.json；本地双击打开时请用本地静态服务器访问。</span>';
+    });
+}
+
+window.addEventListener('resize', () => CHARTS.forEach(c => c.resize()));
+load();
+</script>
+</body>
+</html>
