@@ -93,15 +93,15 @@ def fetch_yahoo(symbol: str):
     result = raw["chart"]["result"][0]
     ts = result.get("timestamp") or []
     closes = result["indicators"]["quote"][0].get("close") or []
-    meta = result.get("meta") or {}
     rows = []
     for t, c in zip(ts, closes):
         if c is None:
             continue
         day = datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d")
         rows.append((day, round(float(c), 4)))
-    prev_close = meta.get("previousClose") or meta.get("chartPreviousClose")
-    return _clean_series(rows), (float(prev_close) if prev_close is not None else None)
+    # 注意：不采用 meta.previousClose——该字段与 close 序列可能不在同一
+    # 复权/合约基准上（期货、指数尤其明显），日涨跌统一用序列末两根收盘计算。
+    return _clean_series(rows), None
 
 
 def fetch_stooq(symbol: str):
@@ -130,16 +130,16 @@ def fetch_one(group, key, name, yahoo_sym, stooq_sym, kind):
     rec = {"group": group, "name": name, "kind": kind,
            "price": None, "change_pct": None, "prev_close": None,
            "series": [], "source": None, "error": None}
-    series, prev_close = None, None
+    series = None
     # 主源 Yahoo
     try:
-        series, prev_close = fetch_yahoo(yahoo_sym)
+        series, _ = fetch_yahoo(yahoo_sym)
         rec["source"] = "Yahoo Finance"
     except Exception as err:  # noqa: BLE001
         # 兜底 Stooq（加密货币无兜底）
         if stooq_sym:
             try:
-                series, prev_close = fetch_stooq(stooq_sym)
+                series, _ = fetch_stooq(stooq_sym)
                 rec["source"] = "Stooq（兜底）"
             except Exception as err2:  # noqa: BLE001
                 rec["error"] = f"Yahoo: {type(err).__name__}; Stooq: {type(err2).__name__}"
@@ -148,8 +148,8 @@ def fetch_one(group, key, name, yahoo_sym, stooq_sym, kind):
     if series:
         rec["series"] = [[d, c] for d, c in series]
         last = series[-1][1]
-        base = prev_close if prev_close is not None and not math.isnan(prev_close) else (
-            series[-2][1] if len(series) >= 2 else None)
+        # 前收与涨跌幅一律取序列末两根收盘，保证同一价格基准
+        base = series[-2][1] if len(series) >= 2 else None
         rec["price"] = round(last, 4)
         rec["prev_close"] = round(base, 4) if base is not None else None
         if base:
