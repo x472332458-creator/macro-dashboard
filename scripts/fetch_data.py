@@ -129,7 +129,8 @@ def fetch_stooq(symbol: str):
 def fetch_one(group, key, name, yahoo_sym, stooq_sym, kind):
     rec = {"group": group, "name": name, "kind": kind,
            "price": None, "change_pct": None, "prev_close": None,
-           "series": [], "source": None, "error": None}
+           "series": [], "source": None, "error": None,
+           "basis": None, "note": None}
     series = None
     # 主源 Yahoo
     try:
@@ -152,8 +153,22 @@ def fetch_one(group, key, name, yahoo_sym, stooq_sym, kind):
         base = series[-2][1] if len(series) >= 2 else None
         rec["price"] = round(last, 4)
         rec["prev_close"] = round(base, 4) if base is not None else None
+        if kind == "future":
+            rec["basis"] = "连续合约收盘口径，非交易所结算价；历史序列可能含换月调整"
+        elif kind == "crypto":
+            rec["basis"] = "现货美元报价，未经独立行情源核验"
+        else:
+            rec["basis"] = "收盘对收盘"
         if base:
-            rec["change_pct"] = round((last - base) / base * 100, 2)
+            d_last = datetime.strptime(series[-1][0], "%Y-%m-%d")
+            d_prev = datetime.strptime(series[-2][0], "%Y-%m-%d")
+            gap = (d_last - d_prev).days
+            if gap > 5:
+                # 跨缺交易日（含换月/休市缺口），不把多日涨跌当作单日涨幅
+                rec["change_pct"] = None
+                rec["note"] = f"前后两笔间隔 {gap} 个自然日，缺交易日，单日涨跌不可比"
+            else:
+                rec["change_pct"] = round((last - base) / base * 100, 2)
     return rec
 
 
@@ -272,11 +287,15 @@ def make_sample():
             day = (datetime.now(timezone.utc) - timedelta(days=HISTORY_DAYS - i)).strftime("%Y-%m-%d")
             series.append([day, round(price, 4)])
         prev = series[-2][1] if len(series) >= 2 else base
+        basis = ("连续合约收盘口径，非交易所结算价；历史序列可能含换月调整" if kind == "future"
+                 else "现货美元报价，未经独立行情源核验" if kind == "crypto"
+                 else "收盘对收盘")
         inst[key] = {"group": group, "name": name, "kind": kind,
                      "price": round(series[-1][1], 4),
                      "prev_close": round(prev, 4),
                      "change_pct": round((series[-1][1] - prev) / prev * 100, 2),
-                     "series": series, "source": "示例数据（本地预览）", "error": None}
+                     "series": series, "source": "示例数据（本地预览）", "error": None,
+                     "basis": basis, "note": None}
     pairs = build_pairs(inst)
     signals = build_signals(inst, pairs)
     return inst, pairs, signals
